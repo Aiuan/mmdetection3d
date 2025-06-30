@@ -98,6 +98,7 @@ class VodDataset(Det3DDataset):
             'bbox_label': 'gt_bboxes_labels',
             'bbox_3d': 'gt_bboxes_3d',
             'bbox_label_3d': 'gt_labels_3d',
+            'center_2d': 'centers_2d',
             'depth': 'depths',
         }
 
@@ -106,7 +107,7 @@ class VodDataset(Det3DDataset):
             'gt_bboxes_labels': np.int64,
             'gt_bboxes_3d': np.float32,
             'gt_labels_3d': np.int64,
-            'center_2d': np.float32,
+            'centers_2d': np.float32,
             'depths': np.float32,
             'truncated': np.float32,
             'occluded': np.int64,
