@@ -5,6 +5,7 @@ from pathlib import Path
 from concurrent import futures as futures
 
 import numpy as np
+import matplotlib.pyplot as plt
 from PIL import Image
 import open3d as o3d
 import mmengine
@@ -548,13 +549,22 @@ def get_vod_info(root_path, training, ids, num_worker=8):
                 instance = clear_instance_unused_keys(instance)
                 instance_list.append(instance)
 
+                if DEBUG:
+                    img = plt.imread(image_path)
+                    plt.imshow(img)
+                    x1, y1, x2, y2 = instance['bbox']
+                    plt.plot([x1, x2, x2, x1, x1], [y1, y1, y2, y2, y1], color='red', linewidth=2)
+                    x, y = instance['center_2d']
+                    plt.scatter(x, y, c='r', s=50, marker='x')
+                    plt.show()
+
                 cam_instance = dict()
 
                 corners_3d = center_to_corner_box3d(
                     centers=center_3d.reshape(1, 3),
                     dims=dim.reshape(1, 3),
                     angles=rot,
-                    origin=(0.5, 1.0, 0.5),
+                    origin=(0.5, 0.5, 0.5),
                     axis=1)
                 corners_3d = corners_3d[0]  # (1, 8, 3) -> (8, 3)
                 in_front = np.argwhere(corners_3d[:, 2] > 0).flatten()
@@ -584,6 +594,15 @@ def get_vod_info(root_path, training, ids, num_worker=8):
                 cam_instance['id'] = instance_id
 
                 cam_instance_list.append(cam_instance)
+
+                if DEBUG:
+                    img = plt.imread(image_path)
+                    plt.imshow(img)
+                    x1, y1, x2, y2 = cam_instance['bbox']
+                    plt.plot([x1, x2, x2, x1, x1], [y1, y1, y2, y2, y1], color='red', linewidth=2)
+                    x, y = cam_instance['center_2d']
+                    plt.scatter(x, y, c='r', s=50, marker='x')
+                    plt.show()
 
             info['instances'] = instance_list
             info['cam_instances'] = get_empty_multicamera_instances(camera_types=['CAM2'])
